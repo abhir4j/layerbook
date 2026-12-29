@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 184" fill="none" stroke="#1d1b27" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round">
+<style>text{fill:#1d1b27;stroke:none;font:bold 26px monospace;text-anchor:middle;letter-spacing:1px}</style>
+<defs><path id="spark" d="M0-14Q1-1 13 0 1 1 0 14-1 1-13 0-1-1 0-14Z" fill="#fffdf7"/></defs>
+<g stroke-width="2.4"><use href="#spark" x="60" y="60"/><use href="#spark" x="258" y="124"/><path d="m241 41 6-9m1 16 10-4M71 140l-8 6M78 144l-3 8"/><circle cx="266" cy="81" r="2" fill="black"/></g>
+<ellipse cx="169" cy="152" rx="89" ry="14" stroke="none" fill="#f2a67e"/>
+<g transform="rotate(-12 158 93)">
+<rect x="92" y="33" width="139" height="130" rx="23" fill="#c85c3a"/><rect x="85" y="24" width="139" height="130" rx="23" fill="#ff865d"/>
+<path d="M98 84V48q0-11 13-11h46" stroke="#ffba91" stroke-width="5"/>
+<path d="M131 57V124m0-20q0-19 20-19h12q20 0 20-20v-8" stroke-width="15"/><path d="M131 57V124m0-20q0-19 20-19h12q20 0 20-20v-8" stroke="#fff5eb" stroke-width="8"/>
+<g fill="#fff9e8"><circle cx="131" cy="57" r="12"/><circle cx="131" cy="124" r="12"/><circle cx="183" cy="57" r="12"/></g></g>
+<circle cx="223" cy="109" r="24" fill="#fff9ec"/><path d="m212 108 8 8 14-16" stroke-width="5"/>
+</svg>

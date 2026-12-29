@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 184" fill="none" stroke="#1d1b27" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round">
+<style>text{fill:#1d1b27;stroke:none;font:bold 26px monospace;text-anchor:middle;letter-spacing:1px}</style>
+<defs><path id="spark" d="M0-14Q1-1 13 0 1 1 0 14-1 1-13 0-1-1 0-14Z" fill="#fffdf7"/></defs>
+<g stroke-width="2.4"><use href="#spark" x="60" y="60"/><use href="#spark" x="258" y="124"/><path d="m241 41 6-9m1 16 10-4M71 140l-8 6M78 144l-3 8"/><circle cx="266" cy="81" r="2" fill="black"/></g>
+<ellipse cx="165" cy="152" rx="92" ry="12" fill="#9bbfee" stroke="none"/>
+<path d="M101 140c-61 0-58-80 0-79 27-76 115-40 111 7 63-4 63 72 13 72Z" fill="#6397ec"/>
+<path d="M103 127c-58 1-56-73 1-71 28-68 103-36 104 7 58-5 57 64 10 64Z" fill="#fffdf4"/>
+<path d="m128 80 17-17 17 17m-17-17v42m17-17 17 17 17-17m-17 17V63" stroke-width="7"/>
+</svg>
