@@ -2,7 +2,7 @@
 
 import {useState,useEffect,useRef,type ReactNode} from 'react'
 import {BookOpen,Bookmark,Check,Clock3,Layers,Play,Search,SlidersHorizontal,SquarePlay,FileText,FolderOpen,GraduationCap,X,ChartNoAxesColumn,Star,Download,PanelTop,Clipboard,BookMarked,Menu,PenLine,Link2} from 'lucide-react'
-import {type Card,type Entry,type Lesson,type Asset,fileURL,videoId,kinds,levels} from '../lib/models'
+import {toCard,type Card,type Entry,type Lesson,type Asset,fileURL,videoId,kinds,levels} from '../lib/models'
 
 export async function api<T>(query='',init:RequestInit={}):Promise<T>{
  const res=await fetch('/api/library'+query,{...init,cache:'no-store',headers:{'X-Layerbook':'studio',...init.headers}})
@@ -13,8 +13,160 @@ export async function api<T>(query='',init:RequestInit={}):Promise<T>{
 export function Brand(){return <a href="/" className="brand"><img width={36} height={36} src="/favicon.svg" alt=""/>Layerbook</a>}
 export const typeIcon={Course:BookOpen,Tutorial:SquarePlay,Resource:FolderOpen,Article:FileText}
 export const typeName={Course:'Courses',Tutorial:'Tutorials',Resource:'Resources',Article:'Articles'}
-export function Cover({item}:{item:Card|Entry}){
- return <div className={'art '+item.cover+(item.custom?' custom':'')}><img src={item.custom?fileURL(item.custom):'/'+item.cover+'.svg'} alt=""/></div>
+const picks:Entry[]=[
+  {
+    "id": "yt-python",
+    "title": "Python | freeCodeCamp",
+    "topic": "Python",
+    "minutes": 267,
+    "cover": "python",
+    "summary": "Learn variables, loops, functions and classes with Mike Dane.",
+    "kind": "Course",
+    "level": "Beginner",
+    "custom": null,
+    "status": "published",
+    "updated": 1798502400000,
+    "featured": false,
+    "lessons": [
+      {
+        "id": "video",
+        "title": "Python | freeCodeCamp",
+        "body": "Practice after watching\n\nBuild a guessing game that counts attempts and stops after five guesses.",
+        "files": [],
+        "link": "https://www.youtube.com/watch?v=rfscVS0vtbw"
+      }
+    ]
+  },
+  {
+    "id": "yt-sql",
+    "title": "SQL | freeCodeCamp",
+    "topic": "SQL",
+    "minutes": 260,
+    "cover": "data",
+    "summary": "Query a company database with Mike Dane using joins, aggregates and subqueries.",
+    "kind": "Tutorial",
+    "level": "Beginner",
+    "custom": null,
+    "status": "published",
+    "updated": 1798502399999,
+    "featured": false,
+    "lessons": [
+      {
+        "id": "video",
+        "title": "SQL | freeCodeCamp",
+        "body": "Practice after watching\n\nCreate customer and order tables. Use a LEFT JOIN to find customers with zero orders.",
+        "files": [],
+        "link": "https://www.youtube.com/watch?v=HXV3zeQKqGY"
+      }
+    ]
+  },
+  {
+    "id": "yt-html",
+    "title": "HTML & CSS | SuperSimpleDev",
+    "topic": "Frontend",
+    "minutes": 391,
+    "cover": "layout",
+    "summary": "Build a responsive video homepage with CSS Grid, Flexbox and positioning.",
+    "kind": "Course",
+    "level": "Beginner",
+    "custom": null,
+    "status": "published",
+    "updated": 1798502399998,
+    "featured": false,
+    "lessons": [
+      {
+        "id": "video",
+        "title": "HTML & CSS | SuperSimpleDev",
+        "body": "Practice after watching\n\nRecreate the Layerbook card grid with one column on mobile and three on desktop.",
+        "files": [],
+        "link": "https://www.youtube.com/watch?v=G3e-cpL7ofc"
+      }
+    ]
+  },
+  {
+    "id": "yt-node",
+    "title": "Node.js & Express | freeCodeCamp",
+    "topic": "Backend",
+    "minutes": 494,
+    "cover": "cloud",
+    "summary": "Follow John Smilga from Node modules and async file operations to Express routes and middleware.",
+    "kind": "Course",
+    "level": "Intermediate",
+    "custom": null,
+    "status": "published",
+    "updated": 1798502399997,
+    "featured": false,
+    "lessons": [
+      {
+        "id": "video",
+        "title": "Node.js & Express | freeCodeCamp",
+        "body": "Practice after watching\n\nBuild GET and POST routes for a reading list. Reject an empty title and test both responses.",
+        "files": [],
+        "link": "https://www.youtube.com/watch?v=Oe421EPjeBE"
+      }
+    ]
+  },
+  {
+    "id": "yt-c",
+    "title": "C Programming | freeCodeCamp",
+    "topic": "C",
+    "minutes": 226,
+    "cover": "keyboard",
+    "summary": "Practice C with Mike Dane, from console input and loops to pointers and structs.",
+    "kind": "Tutorial",
+    "level": "Beginner",
+    "custom": null,
+    "status": "published",
+    "updated": 1798502399996,
+    "featured": false,
+    "lessons": [
+      {
+        "id": "video",
+        "title": "C Programming | freeCodeCamp",
+        "body": "Practice after watching\n\nStore three student records in an array of structs and print the highest score.",
+        "files": [],
+        "link": "https://www.youtube.com/watch?v=KJgsSFOSQv0"
+      }
+    ]
+  }
+]
+
+function PublicImage({src,priority,fallback}:{src:string,priority:boolean,fallback:string}){
+ const ref=useRef<HTMLImageElement>(null)
+ useEffect(()=>{
+  const img=ref.current
+  if(!img)return
+  let active=true,url=''
+  async function load(){
+   const cache=await caches.open('layerbook-public-covers-v1')
+   let response=await cache.match(src)
+   if(!response){
+    response=await fetch(src)
+    if(!response.ok||!response.headers.get('content-type')?.startsWith('image/'))throw Error()
+    const copy=response.clone()
+    void cache.put(src,copy).then(async()=>{
+     const keys=await cache.keys()
+     await Promise.all(keys.slice(0,Math.max(0,keys.length-12)).map(k=>cache.delete(k)))
+    }).catch(()=>{})
+   }
+   const blob=await response.blob()
+   if(active){url=URL.createObjectURL(blob);img!.src=url}
+  }
+  load().catch(()=>{if(active)img.src=src})
+  return ()=>{active=false;if(url)URL.revokeObjectURL(url)}
+ },[src])
+ return <img ref={ref} decoding="async" fetchPriority={priority?'high':'auto'} alt="" onError={e=>{if(e.currentTarget.getAttribute('src')!==fallback)e.currentTarget.src=fallback}}/>
+}
+export function Cover({item,priority=false}:{item:Card|Entry,priority?:boolean}){
+ const pick=picks.find(p=>p.id===item.id)
+ const fallback='/'+item.cover+'.svg'
+ const video=pick&&videoId(pick.lessons[0].link)
+ const src=item.custom?fileURL(item.custom):video?'https://i.ytimg.com/vi/'+video+'/mqdefault.jpg':fallback
+ return <div className={'art '+item.cover+(item.custom||video?' custom':'')}>
+ {priority&&item.custom&&'count' in item&&item.status==='published'?
+ <PublicImage key={src} src={src} priority={priority} fallback={fallback}/>:
+ <img key={src} src={src} alt="" loading={priority?'eager':'lazy'} decoding="async" fetchPriority={priority?'high':'auto'} onError={e=>{if(e.currentTarget.getAttribute('src')!==fallback)e.currentTarget.src=fallback}}/>}
+ </div>
 }
 function BookmarkButton({active,onClick,title}:{active:boolean,onClick:()=>void,title:string}){
  return <button className={'save'+(active?' selected':'')} aria-pressed={active} onClick={onClick} aria-label={(active?'Unsave ':'Save ')+title} title={active?'Remove from saved':'Save for later'}><Bookmark size={19} fill={active?'currentColor':'none'}/></button>
@@ -83,7 +235,7 @@ export default function Library(){
  const reset=()=>{search('');setLevel('');setTopic('');selectKind('All');sortBy('Newest')}
  function fetchList(){
   report('');wait(true)
-  api<Card[]>().then(setCards).catch(e=>report(e.message)).finally(()=>wait(false))
+  api<Card[]>().then(rows=>setCards([...rows,...picks.map(toCard)])).catch(e=>report(e.message)).finally(()=>wait(false))
  }
  useEffect(()=>{
   fetchList()
@@ -97,7 +249,8 @@ export default function Library(){
   let valid=true
   if(reading){
    if(item?.id===route.id)return
-   choose(null);api<Entry>('?id='+encodeURIComponent(route.id)).then(data=>{if(valid)choose(data)}).catch(e=>{if(valid)report(e.message)})
+   const pick=picks.find(p=>p.id===route.id)
+   choose(null);(pick?Promise.resolve(pick):api<Entry>('?id='+encodeURIComponent(route.id))).then(data=>{if(valid)choose(data)}).catch(e=>{if(valid)report(e.message)})
   }else choose(null)
   return ()=>{valid=false}
  },[route.id,reading])
@@ -160,16 +313,16 @@ export default function Library(){
  <p>{feature.summary}</p>
  <Meta item={feature}/>
  <div className="actions"><a href={path(feature)} className="dark"><Play size={16} fill="currentColor"/>{action(feature)}</a>{bookmark(feature)}</div>
- </div><Cover item={feature}/></section>}
+ </div><Cover item={feature} priority/></section>}
  <section className={'catalog '+(!feature?'solo':'')}>
  <div className="between catalog-head"><h2>{finding?'Search results':tab===0?'Explore the library':tabs[tab]}</h2>
  <button className={'quiet filter '+(filters?'active':'')} onClick={()=>showFilter(true)}><SlidersHorizontal size={17}/>Filters {filters>0&&'('+filters+')'}</button></div>
  {tab>0&&<p className="hint">Your {tab===1?'progress':'reading list'} is saved on this browser.</p>}
  <div className="types">{(['All',...kinds] as const).map(k=><button key={k} aria-pressed={kind===k} onClick={()=>selectKind(k)}>{k==='All'?'All':typeName[k]}</button>)}</div>
- {list.length?<div className="grid">{list.map(c=>{
+ {list.length?<div className="grid">{list.map((c,index)=>{
   const Icon=typeIcon[c.kind],coming=c.status==='coming',progress=records[c.id]
   return <article className="tile" key={c.id}>
-   <div className="thumb"><Cover item={c}/><div className="category"><Icon size={15}/>{c.kind}</div>{bookmark(c)}</div>
+   <div className="thumb"><Cover item={c} priority={index<2}/><div className="category"><Icon size={15}/>{c.kind}</div>{bookmark(c)}</div>
    <div className="tile-body"><span className="topic">{c.topic}</span>
    <h3>{coming?c.title:<a href={path(c)}>{c.title}</a>}</h3>
    {coming?<span className="soon">Coming soon</span>:<Meta item={c}/>}
