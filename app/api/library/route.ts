@@ -23,6 +23,24 @@ const schema=z.object({
 })
 
 const unavailable=()=>fail('The library is temporarily unavailable. Please try again.',503)
+// Only the three existing public card images. Keep the original authorization
+// and redirect for all other files, including downloads and Studio uploads.
+const catalogCovers=new Set([
+ '9a716985-1ba2-42e5-9d77-74f19f172f6f',
+ '0c76c917-15af-4944-83e4-eedec2d48c4c',
+ '384deedc-2af4-45ea-82ce-a404c18679e1'
+])
+async function deliver(r:Request,file:string,location:string){
+ const redirect=new Response(null,{status:307,headers:{...headers,Location:location}})
+ if(!catalogCovers.has(file)||new URL(r.url).searchParams.has('download'))return redirect
+ try{
+  const image=await fetch(location,{cache:'no-store',signal:AbortSignal.timeout(8000)})
+  const type=image.headers.get('content-type')?.split(';')[0]||''
+  if(image.ok&&/^image\/(jpeg|webp|png)$/i.test(type))
+   return new Response(image.body,{headers:{...headers,'Content-Type':type,'Cache-Control':'private, max-age=3600'}})
+ }catch{}
+ return redirect
+}
 async function original(r:Request,id:string|null,file:string|null){
  if(endpoint||publicKey)return unavailable()
  const source=sourceURL()
@@ -35,7 +53,7 @@ async function original(r:Request,id:string|null,file:string|null){
   return id?(found?json(found):fail('Item unavailable',404)):json(initial.map(toCard))
  }
  const url=new URL('/api/library',source)
- if(file){url.searchParams.set('file',file);return new Response(null,{status:307,headers:{...headers,Location:url.href}})}
+ if(file){url.searchParams.set('file',file);return deliver(r,file,url.href)}
  if(id)url.searchParams.set('id',id)
  const result=await fetch(url,{redirect:'error',cache:'no-store',signal:AbortSignal.timeout(9500)})
  if(result.status===404)return fail('Item unavailable',404)
@@ -58,7 +76,7 @@ export async function GET(r:Request){
   if(file){
    const {data,error}=await db.storage.from(bucket).createSignedUrl(file,120,{download:q.has('download')})
    if(error||!data?.signedUrl)return fail('File unavailable',404)
-   return new Response(null,{status:307,headers:{...headers,Location:data.signedUrl}})
+   return deliver(r,file,data.signedUrl)
   }
   const {data,error}=await db.rpc('layerbook_read',{p_id:id,p_manage:manage})
   if(error)return error.code==='42501'?fail('Owner sign-in required',403):unavailable()
