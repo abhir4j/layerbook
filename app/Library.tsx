@@ -128,6 +128,282 @@ const picks:Entry[]=[
         "link": "https://www.youtube.com/watch?v=KJgsSFOSQv0"
       }
     ]
+  },
+  {
+    "id": "yt-react",
+    "title": "React | Bro Code",
+    "topic": "Frontend",
+    "minutes": 243,
+    "cover": "layout",
+    "summary": "Turn a page into reusable components and manage forms, state and effects with hooks.",
+    "kind": "Course",
+    "level": "Beginner",
+    "custom": null,
+    "status": "published",
+    "updated": 1798502399990,
+    "featured": false,
+    "lessons": [
+      {
+        "id": "video",
+        "title": "React | Bro Code",
+        "body": "Practice after watching\n\nBuild a task list with a filter for unfinished tasks. Keep each task editable.",
+        "files": [],
+        "link": "https://www.youtube.com/watch?v=CgkZ7MvWUAA"
+      }
+    ]
+  },
+  {
+    "id": "yt-java",
+    "title": "Java | Programming with Mosh",
+    "topic": "Java",
+    "minutes": 150,
+    "cover": "computer",
+    "summary": "Start with the JDK, then use types, conditions and loops to build a calculator.",
+    "kind": "Course",
+    "level": "Beginner",
+    "custom": null,
+    "status": "published",
+    "updated": 1798502399989,
+    "featured": false,
+    "lessons": [
+      {
+        "id": "video",
+        "title": "Java | Programming with Mosh",
+        "body": "Practice after watching\n\nWrite a program that reads five marks and prints the average and highest score.",
+        "files": [],
+        "link": "https://www.youtube.com/watch?v=eIrMbAQSU34"
+      }
+    ]
+  },
+  {
+    "id": "yt-python-hindi",
+    "title": "Python in Hindi | CodeWithHarry",
+    "topic": "Python",
+    "minutes": 650,
+    "cover": "python",
+    "summary": "Learn Python in Hindi through exercises on collections, functions, files and classes.",
+    "kind": "Course",
+    "level": "Beginner",
+    "custom": null,
+    "status": "published",
+    "updated": 1798502399988,
+    "featured": false,
+    "lessons": [
+      {
+        "id": "video",
+        "title": "Python in Hindi | CodeWithHarry",
+        "body": "Practice after watching\n\nBuild a contact book that saves names and numbers to a file and reloads them on startup.",
+        "files": [],
+        "link": "https://www.youtube.com/watch?v=UrsmFxEIp5k"
+      }
+    ]
+  },
+  {
+    "id": "yt-typescript",
+    "title": "TypeScript | freeCodeCamp",
+    "topic": "TypeScript",
+    "minutes": 286,
+    "cover": "keyboard",
+    "summary": "Add type checks to JavaScript with interfaces, unions, narrowing and generics.",
+    "kind": "Course",
+    "level": "Intermediate",
+    "custom": null,
+    "status": "published",
+    "updated": 1798502399987,
+    "featured": false,
+    "lessons": [
+      {
+        "id": "video",
+        "title": "TypeScript | freeCodeCamp",
+        "body": "Practice after watching\n\nModel a request as loading, success or error. Make the compiler catch attempts to read data before success.",
+        "files": [],
+        "link": "https://www.youtube.com/watch?v=30LWjhZzg50"
+      }
+    ]
+  },
+  {
+    "id": "yt-cpp",
+    "title": "C++ | freeCodeCamp",
+    "topic": "C++",
+    "minutes": 241,
+    "cover": "computer",
+    "summary": "Practice functions, arrays, pointers and classes with short console programs.",
+    "kind": "Course",
+    "level": "Beginner",
+    "custom": null,
+    "status": "published",
+    "updated": 1798502399986,
+    "featured": false,
+    "lessons": [
+      {
+        "id": "video",
+        "title": "C++ | freeCodeCamp",
+        "body": "Practice after watching\n\nBuild a quiz with a Question class. Shuffle five questions and display the final score.",
+        "files": [],
+        "link": "https://www.youtube.com/watch?v=vLnPwxZdW4Y"
+      }
+    ]
+  },
+  {
+    "id": "yt-ml",
+    "title": "Machine Learning for Everybody | freeCodeCamp",
+    "topic": "Machine Learning",
+    "minutes": 234,
+    "cover": "data",
+    "summary": "Compare classifiers and regression models and learn why a separate test set matters.",
+    "kind": "Course",
+    "level": "Intermediate",
+    "custom": null,
+    "status": "published",
+    "updated": 1798502399985,
+    "featured": false,
+    "lessons": [
+      {
+        "id": "video",
+        "title": "Machine Learning for Everybody | freeCodeCamp",
+        "body": "Practice after watching\n\nTrain two classifiers on the same split of the Iris dataset. Compare their mistakes on the test set.",
+        "files": [],
+        "link": "https://www.youtube.com/watch?v=i_LwzRVP7bg"
+      }
+    ]
+  },
+  {
+    "id": "yt-docker",
+    "title": "Docker | freeCodeCamp",
+    "topic": "DevOps",
+    "minutes": 130,
+    "cover": "cloud",
+    "summary": "Package an application in an image and learn how containers use networks and volumes.",
+    "kind": "Course",
+    "level": "Beginner",
+    "custom": null,
+    "status": "published",
+    "updated": 1798502399984,
+    "featured": false,
+    "lessons": [
+      {
+        "id": "video",
+        "title": "Docker | freeCodeCamp",
+        "body": "Practice after watching\n\nContainerize a small web server. Map its port and verify that the homepage opens from the host.",
+        "files": [],
+        "link": "https://www.youtube.com/watch?v=fqMOX6JJhGo"
+      }
+    ]
+  },
+  {
+    "id": "yt-flutter",
+    "title": "Flutter & Dart | freeCodeCamp",
+    "topic": "Mobile",
+    "minutes": 2220,
+    "cover": "layout",
+    "summary": "Build a cross-platform notes app with Dart, Flutter widgets, authentication and persistent storage.",
+    "kind": "Course",
+    "level": "Beginner",
+    "custom": null,
+    "status": "published",
+    "updated": 1798502399983,
+    "featured": false,
+    "lessons": [
+      {
+        "id": "video",
+        "title": "Flutter & Dart | freeCodeCamp",
+        "body": "Practice after watching\n\nAdd a search field to the notes screen. Check that clearing it restores the complete list.",
+        "files": [],
+        "link": "https://www.youtube.com/watch?v=VPvVD8t02U8"
+      }
+    ]
+  },
+  {
+    "id": "yt-algorithms",
+    "title": "Algorithms & Data Structures | freeCodeCamp",
+    "topic": "DSA",
+    "minutes": 322,
+    "cover": "branch",
+    "summary": "Compare linear and binary search, explore linked lists and trace merge sort.",
+    "kind": "Course",
+    "level": "Beginner",
+    "custom": null,
+    "status": "published",
+    "updated": 1798502399982,
+    "featured": false,
+    "lessons": [
+      {
+        "id": "video",
+        "title": "Algorithms & Data Structures | freeCodeCamp",
+        "body": "Practice after watching\n\nCount comparisons for both search algorithms on a sorted list of 100 numbers. Try a missing target too.",
+        "files": [],
+        "link": "https://www.youtube.com/watch?v=8hly31xKli0"
+      }
+    ]
+  },
+  {
+    "id": "yt-kubernetes",
+    "title": "Kubernetes | TechWorld with Nana",
+    "topic": "DevOps",
+    "minutes": 226,
+    "cover": "cloud",
+    "summary": "Learn how pods, deployments, services and configuration fit together in a cluster.",
+    "kind": "Course",
+    "level": "Intermediate",
+    "custom": null,
+    "status": "published",
+    "updated": 1798502399981,
+    "featured": false,
+    "lessons": [
+      {
+        "id": "video",
+        "title": "Kubernetes | TechWorld with Nana",
+        "body": "Practice after watching\n\nDeploy a sample web app locally with two replicas. Delete one pod and watch the deployment replace it.",
+        "files": [],
+        "link": "https://www.youtube.com/watch?v=X48VuDVv0do"
+      }
+    ]
+  },
+  {
+    "id": "yt-pytorch",
+    "title": "Deep Learning with PyTorch | freeCodeCamp",
+    "topic": "Machine Learning",
+    "minutes": 1540,
+    "cover": "data",
+    "summary": "Practice tensor operations, training loops, image classification and transfer learning.",
+    "kind": "Course",
+    "level": "Intermediate",
+    "custom": null,
+    "status": "published",
+    "updated": 1798502399980,
+    "featured": false,
+    "lessons": [
+      {
+        "id": "video",
+        "title": "Deep Learning with PyTorch | freeCodeCamp",
+        "body": "Practice after watching\n\nTrain a small image classifier. Plot training and validation loss and inspect three wrong predictions.",
+        "files": [],
+        "link": "https://www.youtube.com/watch?v=V_xro1bcAuA"
+      }
+    ]
+  },
+  {
+    "id": "yt-networks",
+    "title": "Neural Networks Explained | 3Blue1Brown",
+    "topic": "Machine Learning",
+    "minutes": 19,
+    "cover": "branch",
+    "summary": "See how layers of neurons turn handwritten digits into predictions.",
+    "kind": "Tutorial",
+    "level": "Beginner",
+    "custom": null,
+    "status": "published",
+    "updated": 1798502399979,
+    "featured": false,
+    "lessons": [
+      {
+        "id": "video",
+        "title": "Neural Networks Explained | 3Blue1Brown",
+        "body": "Practice after watching\n\nDraw a network with three inputs, two hidden neurons and one output. Count the weights and biases.",
+        "files": [],
+        "link": "https://www.youtube.com/watch?v=aircAruvnKk"
+      }
+    ]
   }
 ]
 
