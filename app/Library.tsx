@@ -13,7 +13,197 @@ export async function api<T>(query='',init:RequestInit={}):Promise<T>{
 export function Brand(){return <a href="/" className="brand"><img width={36} height={36} src="/favicon.svg" alt=""/>Layerbook</a>}
 export const typeIcon={Course:BookOpen,Tutorial:SquarePlay,Resource:FolderOpen,Article:FileText}
 export const typeName={Course:'Courses',Tutorial:'Tutorials',Resource:'Resources',Article:'Articles'}
+const sheets:string[][]=[
+ [
+  "arrays",
+  "JavaScript array methods",
+  "JavaScript",
+  "keyboard",
+  "js",
+  "Turn a list of orders into a total with filter, map and reduce.",
+  "Keep matching rows",
+  "filter returns a new array. The callback decides which rows survive.",
+  "Transform and combine",
+  "map produces one value per row. reduce combines values into a single result. Start the sum at zero so an empty list also works.",
+  "const orders = [\n  { price: 80, paid: true },\n  { price: 60, paid: false },\n  { price: 20, paid: true }\n]\nconst prices = orders.filter(o => o.paid).map(o => o.price)\nconst total = prices.reduce((sum, price) => sum + price, 0)\nconsole.log(total)",
+  "100. The unpaid order is excluded before the sum.",
+  "Apply a 10% discount to every paid order. The new total should be 90."
+ ],
+ [
+  "python-count",
+  "Python word counter",
+  "Python",
+  "python",
+  "py",
+  "Count repeated words and rank them with the standard library.",
+  "Normalize the input",
+  "casefold makes comparisons case-insensitive. The regular expression below extracts runs of letters or digits, plus underscores.",
+  "Count and rank",
+  "Counter stores a frequency for each word. most_common returns pairs ordered by frequency. Ties follow the first appearance.",
+  "from collections import Counter\nimport re\n\ntext = \"Code, test, code! Read and test.\"\nwords = re.findall(r\"\\w+\", text.casefold())\ncounts = Counter(words)\nfor word, count in counts.most_common(2):\n    print(word, count)",
+  "code 2 and test 2 on separate lines.",
+  "Replace text with a paragraph of your own. Exclude words shorter than four characters before counting."
+ ],
+ [
+  "joins",
+  "SQL joins and grouping",
+  "SQL",
+  "data",
+  "sql",
+  "Count orders per customer without losing customers who have none.",
+  "Keep every customer",
+  "A LEFT JOIN keeps rows from the left table even when there is no matching order. Missing order fields become NULL.",
+  "Count the right column",
+  "COUNT(*) includes the unmatched row. COUNT(o.id) ignores NULL, giving zero for a customer without orders.",
+  "WITH customers(id, name) AS (VALUES (1,'Ada'),(2,'Sam')),\norders(id, customer_id) AS (VALUES (10,1),(11,1))\nSELECT c.name, COUNT(o.id) AS order_count\nFROM customers c\nLEFT JOIN orders o ON o.customer_id = c.id\nGROUP BY c.id, c.name\nORDER BY c.id;",
+  "Ada has 2 orders. Sam has 0. Run in SQLite or PostgreSQL.",
+  "Add the order (12,2). Then use HAVING COUNT(o.id) > 1 to keep only repeat customers."
+ ],
+ [
+  "search",
+  "Binary search in C++",
+  "DSA",
+  "branch",
+  "cpp",
+  "Trace a search interval and avoid off-by-one errors.",
+  "Define the interval",
+  "In a sorted array, keep possible matches between lo and hi, including both endpoints. When lo exceeds hi, the interval is empty.",
+  "Discard half",
+  "Compare the middle element with the target. Exclude mid from the next interval so every step makes progress. Time is O(log n).",
+  "#include <iostream>\nint main() {\n    int a[] = {2, 5, 8, 13, 21}, target = 13;\n    int lo = 0, hi = 4;\n    while (lo <= hi) {\n        int mid = lo + (hi - lo) / 2;\n        if (a[mid] == target) { std::cout << mid; return 0; }\n        if (a[mid] < target) lo = mid + 1;\n        else hi = mid - 1;\n    }\n    std::cout << -1;\n}",
+  "3, the zero-based index of 13.",
+  "Try 2, 21 and 10. The answers should be 0, 4 and -1."
+ ],
+ [
+  "pointers",
+  "C pointers and addresses",
+  "C",
+  "computer",
+  "c",
+  "Use pointers to swap two values in the calling function.",
+  "Take an address",
+  "The expression &x gives the address of x. An int pointer holds the address of an int. Pass the addresses of both variables to swap.",
+  "Write through a pointer",
+  "The expression *a accesses the value at the address stored in a. Save the old value before overwriting it. Only dereference valid pointers.",
+  "#include <stdio.h>\nvoid swap(int *a, int *b) {\n    int old = *a;\n    *a = *b;\n    *b = old;\n}\n\nint main(void) {\n    int x = 3, y = 7;\n    swap(&x, &y);\n    printf(\"%d %d\\n\", x, y);\n    return 0;\n}",
+  "7 3. The changes survive the return from swap.",
+  "Write a function that takes one int pointer and doubles the value. Call it twice with an initial value of 5."
+ ],
+ [
+  "api",
+  "Node.js HTTP responses",
+  "Backend",
+  "cloud",
+  "js",
+  "Build a local JSON endpoint using only the Node.js standard library.",
+  "Match the request",
+  "A route combines an HTTP method and a path. GET /health reads a status. A request for an unknown path should get a 404 response.",
+  "Send JSON",
+  "Set the response code and content type before ending the response. JSON.stringify converts an object to text.",
+  "const http = require('node:http')\nhttp.createServer((req, res) => {\n  const ok = req.method === 'GET' && req.url === '/health'\n  res.writeHead(ok ? 200 : 404, {\n    'Content-Type': 'application/json'\n  })\n  res.end(JSON.stringify(ok ? { ok: true } : { error: 'Missing' }))\n}).listen(3000, '127.0.0.1')",
+  "Run node api.js in a CommonJS folder. Open http://127.0.0.1:3000/health to see {\"ok\":true}. Stop with Ctrl+C.",
+  "Add GET /courses and return an array of course names. Verify that /unknown still returns 404."
+ ],
+ [
+  "grid",
+  "Responsive CSS Grid",
+  "Frontend",
+  "layout",
+  "html",
+  "Build a responsive card layout without a CSS framework.",
+  "Set a flexible minimum",
+  "min(100%, 220px) allows a card to shrink below 220 pixels on narrow screens. The 1fr maximum shares remaining space equally.",
+  "Fit the columns",
+  "auto-fit creates as many tracks as will fit and collapses unused tracks. The gap applies between cards, never around the outside.",
+  "<!doctype html>\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Course grid</title>\n<style>\nmain { display:grid; gap:16px;\n  grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));\n}\narticle { background:#e5f4ef; padding:24px; font:18px system-ui }\n</style>\n<main>\n  <article>Java</article><article>SQL</article><article>C</article>\n</main>",
+  "Open grid.html and narrow the window. Three cards wrap into two columns and then one.",
+  "Add three more cards and change the minimum width to 280px. Observe when the layout switches to two columns."
+ ],
+ [
+  "git-flow",
+  "Git branch workflow",
+  "Git",
+  "paper",
+  "md",
+  "Use a review checklist to take a small feature from branch to merge.",
+  "Start with a clean tree",
+  "Run git status before switching branches. Keep unrelated edits separate. Start from an up-to-date main branch or substitute your default branch.",
+  "Review before committing",
+  "Stage only the intended files. Review the staged diff for accidental edits or credentials. Run your project tests before pushing.",
+  "# Feature checklist\n- [ ] Check git status and confirm the starting branch.\n- [ ] Create a branch with git switch -c docs/setup\n- [ ] Edit README.md and inspect git diff\n- [ ] Stage only README.md with git add README.md\n- [ ] Review git diff --staged\n- [ ] Test the documented setup in a clean folder.\n- [ ] Commit with git commit -m \"Document local setup\"\n- [ ] Push with git push -u origin docs/setup\n- [ ] Open a pull request and describe how to verify it.",
+  "The pull request should contain only the intended README changes.",
+  "In a practice repository, compare git diff with git diff --staged immediately after staging the file."
+ ]
+]
+
+function sheetPDF(row:string[]){
+ const [slug,title,topic,,ext,summary,h1,p1,h2,p2,example,result,task]=row
+ let stream=''
+ function box(y:number,h:number,color:string){
+  stream+=color+' rg 40 '+y+' 515 '+h+' re f\n'
+ }
+ function line(x:number,y:number,s:string,size=11,font=1,color='0.09 0.14 0.20'){
+  stream+=color+' rg BT /F'+font+' '+size+' Tf '+x+' '+y+' Td ('+s.replace(/[\\()]/g,'\\const picks:Entry[]=[')+') Tj ET\n'
+ }
+ function paragraph(y:number,s:string){
+  let t=''
+  for(const word of s.split(' ')){
+   if(t.length+word.length>79){line(44,y,t);y-=15;t=''}
+   t+=(t?' ':'')+word
+  }
+  line(44,y,t)
+ }
+ const green='0.01 0.39 0.32'
+ box(795,4,green)
+ line(44,771,'LAYERBOOK    /    '+topic.toUpperCase(),10,2,green)
+ line(44,728,title,27,2)
+ paragraph(704,summary)
+ line(44,654,'01    '+h1,15,2,green)
+ paragraph(633,p1)
+ line(44,571,'02    '+h2,15,2,green)
+ paragraph(550,p2)
+ box(288,208,'0.06 0.12 0.18')
+ line(55,474,slug+'.'+ext,11,2,'0.52 0.92 0.81')
+ example.split('\n').forEach((s,i)=>line(55,451-i*13,s,10,3,'1 1 1'))
+ line(44,257,'CHECK YOUR RESULT',10,2,green)
+ paragraph(236,result)
+ line(44,167,'TRY IT YOURSELF',10,2,green)
+ paragraph(146,task)
+ box(74,1,green)
+ line(44,52,'Layerbook     /     Coding references',10,2)
+ line(509,52,'1 / 1',10)
+ const objects=['<< /Type /Catalog /Pages 2 0 R >>','<< /Type /Pages /Count 1 /Kids [3 0 R] >>',
+ '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R /F2 5 0 R /F3 6 0 R >> >> /Contents 7 0 R >>',
+ ...['Helvetica','Helvetica-Bold','Courier'].map(f=>'<< /Type /Font /Subtype /Type1 /BaseFont /'+f+' >>'),
+ '<< /Length '+stream.length+' >>\nstream\n'+stream+'endstream']
+ let out='%PDF-1.4\n',xref='xref\n0 8\n0000000000 65535 f \n'
+ objects.forEach((obj,i)=>{
+  xref+=String(out.length).padStart(10,'0')+' 00000 n \n'
+  out+=(i+1)+' 0 obj\n'+obj+'\nendobj\n'
+ })
+ return out+xref+'trailer\n<< /Size 8 /Root 1 0 R >>\nstartxref\n'+out.length+'\n%%EOF\n'
+}
+
+const references:Entry[]=sheets.map(([slug,title,topic,cover,ext,summary,h1,p1,h2,p2,example,result,task],i)=>({
+ id:'ref-'+slug,title,topic,cover:cover as Entry['cover'],summary:'PDF + '+ext.toUpperCase()+' / '+summary,
+ kind:'Resource',level:'Beginner',minutes:5,custom:null,status:'published',featured:false,updated:Date.UTC(2026,11,31)-i,
+ lessons:[{id:'ref-'+slug,title,files:[],link:'',body:[
+ '## '+h1,p1,'## '+h2,p2,'~~~'+ext+'\n'+example+'\n~~~','## Check your result',result,'## Try it yourself',task
+ ].join('\n\n')}]
+}))
+
+function SheetDownloads({unit}:{unit:Lesson}){
+ const row=sheets.find(r=>'ref-'+r[0]===unit.id)
+ if(!row)return null
+ const [slug,,,,ext]=row
+ return <div className="media">
+  <a className="attachment" href={'data:application/pdf;base64,'+btoa(sheetPDF(row))} download={slug+'.pdf'}><FileText size={20}/><span>Download PDF<small>One-page guide</small></span><Download size={18}/></a>
+  <a className="attachment" href={'data:text/plain;charset=utf-8,'+encodeURIComponent(row[10]+'\n')} download={slug+'.'+ext}><Clipboard size={20}/><span>{slug+'.'+ext}<small>{ext==='md'?'Git checklist':'Example file'}</small></span><Download size={18}/></a>
+ </div>
+}
+
 const picks:Entry[]=[
+  ...references,
   {
     "id": "yt-python",
     "title": "Python | freeCodeCamp",
@@ -487,6 +677,7 @@ export function LessonContent({unit,asFile=false}:{unit:Lesson,asFile?:boolean})
  return <>
  {id&&(play?<iframe className="player" title={unit.title} src={'https://www.youtube-nocookie.com/embed/'+id} allowFullScreen/>:<button className="quiet yt" onClick={()=>show(true)}><Play size={17}/>Load YouTube video</button>)}
  {unit.files.filter(a=>/^(video|audio)\//.test(a.type)).map(a=><Media a={a} key={a.id}/>)}
+ {asFile&&<SheetDownloads unit={unit}/>}
  <Notes body={unit.body}/>
  {unit.link&&/^https:\/\//i.test(unit.link)&&<a className="source" href={unit.link} target="_blank" rel="noopener noreferrer"><Link2 size={17}/>{id?'Watch on YouTube':'Open reference'} · {unit.link.split('/')[2]}</a>}
  {unit.files.filter(a=>!/^(video|audio)\//.test(a.type)).map(a=><Media a={a} key={a.id}/>)}
